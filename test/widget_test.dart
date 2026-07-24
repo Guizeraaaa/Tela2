@@ -1,30 +1,37 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:tela2/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('exibe a tela de configurações conforme o layout', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const Tela2App());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Configurações'), findsNWidgets(2));
+    expect(find.text('Perfil'), findsOneWidget);
+    expect(find.byIcon(Icons.settings), findsOneWidget);
+    expect(find.byIcon(Icons.person), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    final appBar = tester.widget<AppBar>(find.byType(AppBar));
+    expect(appBar.backgroundColor, const Color(0xFF146C43));
+    expect(appBar.foregroundColor, Colors.white);
+    expect(appBar.elevation, 0);
+    expect(appBar.centerTitle, isFalse);
+    expect(appBar.titleSpacing, 16);
+    expect(appBar.toolbarHeight, 56);
+  });
+
+  testWidgets('alterna para a aba de perfil', (WidgetTester tester) async {
+    await tester.pumpWidget(const Tela2App());
+
+    await tester.tap(find.text('Perfil'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final title = tester.widget<Text>(
+      find.descendant(of: find.byType(AppBar), matching: find.byType(Text)),
+    );
+    expect(title.data, 'Perfil');
   });
 }
