@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-const _primaryGreen = Color(0xFF146C43);
-
 void main() {
   runApp(const Tela2App());
 }
@@ -17,8 +15,8 @@ class Tela2App extends StatelessWidget {
       title: 'Tela2',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: _primaryGreen,
-          primary: _primaryGreen,
+          seedColor: const Color(0xFF146C43),
+          primary: const Color(0xFF146C43),
         ),
         scaffoldBackgroundColor: Colors.white,
         useMaterial3: true,
@@ -44,14 +42,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: _primaryGreen,
+        backgroundColor: const Color(0xFF146C43),
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: false,
         titleSpacing: 16,
         toolbarHeight: 56,
         systemOverlayStyle: SystemUiOverlayStyle.light.copyWith(
-          statusBarColor: _primaryGreen,
+          statusBarColor: const Color(0xFF146C43),
         ),
         title: Text(
           _titles[_selectedIndex],
@@ -65,87 +63,221 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       ),
 
-      body: Center(
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xE0E0E0E0)),
-          ),
-          padding: const EdgeInsets.all(18),
-          margin: const EdgeInsets.all(18),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                spacing: 12,
-                children: [
-                  const Icon(Icons.workspace_premium, color: Color(0xFF146C43)),
-                  const Text(
-                    'Plano Premium',
-                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-                  ),
-                  const Spacer(),
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.lightGreenAccent,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    child: const Text(
-                      'Ativo',
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE8F5EE),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.notifications, color: Color(0xFF146C43)),
+                SizedBox(width: 16),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Notificações',
                       style: TextStyle(
-                        fontSize: 12,
+                        color: Color(0xFF1F1F1F),
+                        fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: Colors.green,
                       ),
                     ),
-                  ),
-                ],
-              ),
-              const Text('Armazenamento utilizado'),
-              Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      color: Colors.pink,
-                      child: const Column(
-                        children: [
-                          Icon(Icons.abc_outlined),
-                          Text('1'),
-                          Text('Dispositivos'),
-                        ],
-                      ),
+                    SizedBox(height: 4),
+                    Text(
+                      'Gerencie seus alertas',
+                      style: TextStyle(color: Color(0xFF8A8A8A), fontSize: 12),
                     ),
-                  ),
-                  Expanded(
-                    child: Container(
-                      color: Colors.green,
-                      child: const Column(
-                        children: [
-                          Icon(Icons.abc_outlined),
-                          Text('1'),
-                          Text('Dispositivos'),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFE0E0E0)),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.lock, color: Color(0xFF146C43)),
+                SizedBox(width: 16),
+                Text(
+                  'Privacidade e segurança',
+                  style: TextStyle(color: Color(0xFF1F1F1F), fontSize: 16),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFE0E0E0)),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.help, color: Color(0xFF146C43)),
+                SizedBox(width: 16),
+                Text(
+                  'Ajuda e suporte',
+                  style: TextStyle(color: Color(0xFF1F1F1F), fontSize: 16),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFE0E0E0)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.workspace_premium,
+                      color: Color(0xFF146C43),
+                    ),
+                    const SizedBox(width: 12),
+                    const Text(
+                      'Plano Premium',
+                      style: TextStyle(
+                        color: Color(0xFF1F1F1F),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const Spacer(),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE8F5EE),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        'Ativo',
+                        style: TextStyle(
+                          color: Color(0xFF146C43),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Armazenamento utilizado',
+                  style: TextStyle(color: Color(0xFF8A8A8A), fontSize: 14),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF5F7F6),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Column(
+                          children: [
+                            Icon(
+                              Icons.devices,
+                              color: Color(0xFF146C43),
+                              size: 28,
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              '3',
+                              style: TextStyle(
+                                color: Color(0xFF1F1F1F),
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              'Dispositivos',
+                              style: TextStyle(
+                                color: Color(0xFF8A8A8A),
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF5F7F6),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Column(
+                          children: [
+                            Icon(
+                              Icons.calendar_today,
+                              color: Color(0xFF146C43),
+                              size: 28,
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              '12 dias',
+                              style: TextStyle(
+                                color: Color(0xFF1F1F1F),
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            Text(
+                              'Expira em',
+                              style: TextStyle(
+                                color: Color(0xFF8A8A8A),
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
         backgroundColor: Colors.white,
-        selectedItemColor: _primaryGreen,
+        selectedItemColor: const Color(0xFF146C43),
         unselectedItemColor: const Color(0xFF757575),
         selectedFontSize: 14,
         unselectedFontSize: 14,
