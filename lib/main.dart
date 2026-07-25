@@ -64,7 +64,83 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
       ),
-      body: const SizedBox.expand(),
+
+      body: Center(
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xE0E0E0E0)),
+          ),
+          padding: const EdgeInsets.all(18),
+          margin: const EdgeInsets.all(18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                spacing: 12,
+                children: [
+                  const Icon(Icons.workspace_premium, color: Color(0xFF146C43)),
+                  const Text(
+                    'Plano Premium',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  ),
+                  const Spacer(),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.lightGreenAccent,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    child: const Text(
+                      'Ativo',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.green,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const Text('Armazenamento utilizado'),
+              Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      color: Colors.pink,
+                      child: const Column(
+                        children: [
+                          Icon(Icons.abc_outlined),
+                          Text('1'),
+                          Text('Dispositivos'),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(
+                      color: Colors.green,
+                      child: const Column(
+                        children: [
+                          Icon(Icons.abc_outlined),
+                          Text('1'),
+                          Text('Dispositivos'),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
